@@ -238,19 +238,7 @@ mvn test
 
 The long 50,000-request experiment is intentionally separate from automated unit/integration tests.
 
-## 10. Reproducibility checklist
-
-1. Close unrelated CPU- and network-intensive applications.
-2. Keep the machine on AC power and use a stable power profile.
-3. Confirm the benchmark port is free.
-4. Use the same Java version, workload, concurrency, delay, timeout, and worker configuration.
-5. Warm every mode before measurement.
-6. Run at least three trials and rotate mode order.
-7. Preserve summary and request-level reports.
-8. Compare throughput, P95, P99, failure counts, and queue behavior together.
-9. Repeat the whole session to detect host-load sensitivity.
-
-## 11. Production adaptation
+## 10. Production adaptation
 
 To turn the experiment into production evidence:
 
@@ -264,7 +252,7 @@ To turn the experiment into production evidence:
 8. Test realistic response sizes, error rates, traffic bursts, and dependency slowdown.
 9. Define SLO-based acceptance gates before choosing a concurrency model.
 
-## 12. Known limitations
+## 11. Analysed limitations
 
 - Windows timer and sleep resolution affect a 5 ms experiment.
 - Client and server share one host and compete for CPU and networking resources.
@@ -274,6 +262,6 @@ To turn the experiment into production evidence:
 - Cumulative server metrics include warm-up traffic, while measured client reports exclude it.
 - Response writing may briefly occupy a completion worker even though the simulated dependency wait does not.
 
-## 13. Ownership
+## 12. Learnings and Research by
 
 - Gideon Samuel (Intern @Growfin.ai)
