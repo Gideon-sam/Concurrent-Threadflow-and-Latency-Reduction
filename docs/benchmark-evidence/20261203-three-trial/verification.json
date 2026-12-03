@@ -1,0 +1,34 @@
+{
+  "workers": 32,
+  "queueCapacity": 500,
+  "requestsPerModePerTrial": 50000,
+  "concurrency": 100,
+  "delayMs": 5,
+  "warmupRequestsPerModePerTrial": 5000,
+  "trials": 3,
+  "medians": [
+    {
+      "mode": "baseline",
+      "medianRps": 9521.968791214056,
+      "medianP95Ms": 15.8372,
+      "medianP99Ms": 22.9661
+    },
+    {
+      "mode": "tuned-server",
+      "medianRps": 5141.997600661647,
+      "medianP95Ms": 23.2876,
+      "medianP99Ms": 31.4356
+    },
+    {
+      "mode": "optimized-server",
+      "medianRps": 6098.6495845606,
+      "medianP95Ms": 19.8433,
+      "medianP99Ms": 31.7674
+    }
+  ],
+  "p99ReductionPercent": -1.0554912265075189,
+  "p99Improved": false,
+  "p99TargetMs": 83.29,
+  "p99TargetMet": true,
+  "allRequestsSuccessful": true
+}

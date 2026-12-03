@@ -1,0 +1,16 @@
+# Maven and generated benchmark output
+target/
+build/
+reports/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# IDE and operating-system metadata
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
