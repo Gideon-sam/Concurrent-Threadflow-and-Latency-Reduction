@@ -106,21 +106,6 @@ A benchmark session is considered valid only when:
 
 The `Verify-Latency.ps1` script also evaluates an explicit P99 target, defaulting to 83.29 ms. Target compliance and same-session improvement are separate fields to avoid conflating an absolute SLO-like threshold with a relative comparison.
 
-## Limitations
-
-1. The timer and sleep model are simulations, not a real dependency.
-2. Client and server run on the same Windows machine.
-3. The benchmark is closed-loop; slower responses reduce offered load.
-4. The 5 ms wait is especially sensitive to scheduler resolution and local activity.
-5. The baseline can use a larger servlet pool than the 32-worker async configurations.
-6. CPU, memory, allocation, garbage collection, and context switches were not recorded.
-7. The primary run contains a visibly disturbed first trial.
-8. A three-trial median is useful but insufficient for a production capacity decision.
-
-## Recommended next experiment
-
-Use an isolated host and a second load-generator machine. Replace the timer with the target async dependency, hold all connection and concurrency limits constant, and run at least five rotated trials at several wait distributions and offered loads. Record P50/P95/P99, throughput, errors, rejections, CPU, memory, GC, pool saturation, and downstream latency. Define the acceptance threshold before running the experiment.
-
 ## Key learnings
 
 - Asynchronous APIs and non-blocking dependency calls are separate design choices.
